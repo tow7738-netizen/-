@@ -1,0 +1,182 @@
+<title>진이쌤 수학교습소 심볼</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: three proposal sheets stacked; each = big symbol tile + lockup + concept + small uses. Single light look by choice (pastel brand on white). */
+:root{
+  --paper:#fffafb;      /* page ground, a breath of pink */
+  --tile:#ffffff;
+  --pink:#f6b3c8;       /* baby pink */
+  --pink-soft:#fde3ea;
+  --green:#a6d99a;      /* light green */
+  --green-soft:#e6f5df;
+  --leaf:#7cc47a;       /* sprout green, a step deeper for small sizes */
+  --ink:#4e4249;        /* plum grey text */
+  --mute:#8d7f87;
+  --line:#f1e3e8;
+  --display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--mute)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:var(--mute)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.keys span{font-size:13px;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,var(--pink-soft),var(--green-soft));color:var(--ink)}
+.sheet{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding-top:32px;border-top:1px solid var(--line)}
+@media (max-width:760px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--tile);border-radius:28px;aspect-ratio:1;max-width:100%;display:grid;place-items:center;box-shadow:0 10px 40px rgba(232,160,185,.18)}
+.hero svg{width:72%;height:auto}
+.info{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tag{font-family:var(--display);font-size:15px;color:var(--leaf)}
+h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0;line-height:1.25}
+.info p{margin:0;max-width:60ch}
+.lockup{display:flex;align-items:center;gap:14px;background:var(--tile);border-radius:18px;padding:16px 20px;align-self:flex-start;max-width:100%}
+.lockup svg{width:60px;height:60px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1.1}
+.wm b{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.02em}
+.wm small{font-size:15px;color:var(--mute);letter-spacing:.3em;margin-top:4px}
+.uses{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.use{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.profile{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink-soft),var(--green-soft))}
+.profile svg{width:60%;height:60%}
+.sign{height:84px;border-radius:14px;padding:0 18px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--pink),#f9dcd6,var(--green))}
+.sign svg{width:56px;height:56px;padding:7px;background:#fff;border-radius:50%;flex:none}
+.sign .wm b{font-size:24px;color:#fff}
+.sign .wm small{color:#fff;font-size:12px;letter-spacing:.25em}
+.tiny{display:flex;gap:10px;align-items:flex-end;height:84px}
+.tiny svg:nth-child(1){width:48px;height:48px}.tiny svg:nth-child(2){width:32px;height:32px}.tiny svg:nth-child(3){width:20px;height:20px}
+.palette{display:flex;flex-wrap:wrap;gap:12px;padding-top:28px;border-top:1px solid var(--line)}
+.chip{display:flex;align-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip i{width:36px;height:36px;border-radius:10px;display:block}
+.chip span{display:flex;flex-direction:column;line-height:1.3}
+.chip em{font-style:normal;color:var(--mute)}
+footer{font-size:13px;color:var(--mute)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gPG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6b3c8"/><stop offset=".5" stop-color="#f9dcd6"/><stop offset="1" stop-color="#a6d99a"/>
+    </linearGradient>
+    <linearGradient id="gPGx" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6b3c8"/><stop offset=".5" stop-color="#f9dcd6"/><stop offset="1" stop-color="#a6d99a"/>
+    </linearGradient>
+    <linearGradient id="gStep" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="175" y2="0">
+      <stop offset="0" stop-color="#f6b3c8"/><stop offset=".5" stop-color="#f9dcd6"/><stop offset="1" stop-color="#a6d99a"/>
+    </linearGradient>
+    <radialGradient id="gSeed" cx=".35" cy=".35" r=".8">
+      <stop offset="0" stop-color="#fde3ea"/><stop offset="1" stop-color="#f6b3c8"/>
+    </radialGradient>
+    <linearGradient id="gLeaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fcf86"/><stop offset="1" stop-color="#bfe6a8"/>
+    </linearGradient>
+
+    <!-- sprout unit: base at 0,0 growing up -->
+    <g id="sprout">
+      <path d="M0 0 V-20" stroke="#7cc47a" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M0 -13 Q-9 -29 -24 -24 Q-17 -8 0 -13Z" fill="url(#gLeaf)"/>
+      <path d="M0 -18 Q8 -36 25 -33 Q20 -15 0 -18Z" fill="url(#gLeaf)"/>
+    </g>
+
+    <!-- 1. 품: heart that holds a plus-shaped sprout -->
+    <symbol id="s1" viewBox="0 0 200 200">
+      <path d="M100 172 C 44 132 22 100 30 70 C 38 40 78 32 100 62 C 122 32 162 40 170 70 C 178 100 156 132 100 172 Z"
+            fill="#fff4f7" stroke="url(#gPG)" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M100 142 V78" stroke="#7cc47a" stroke-width="8" stroke-linecap="round"/>
+      <path d="M100 106 Q 84 82 60 96 Q 80 120 100 106 Z" fill="url(#gLeaf)"/>
+      <path d="M100 106 Q 116 82 140 96 Q 120 120 100 106 Z" fill="url(#gLeaf)"/>
+      <circle cx="100" cy="72" r="8" fill="#f6b3c8"/>
+    </symbol>
+
+    <!-- 2. 루트 새싹: a √ that shelters a seed and sprouts at its tip -->
+    <symbol id="s2" viewBox="0 0 220 200">
+      <path d="M22 116 L44 104 L76 166 L118 58 Q 122 48 134 48 H180"
+            fill="none" stroke="url(#gPGx)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="152" cy="104" r="24" fill="url(#gSeed)"/>
+      <path d="M152 92 Q 146 100 152 110" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+      <use href="#sprout" transform="translate(186 44) scale(1.35)"/>
+    </symbol>
+
+    <!-- 3. 함께 자라는 계단: three steps, each with its own sprout -->
+    <symbol id="s3" viewBox="0 0 200 200">
+      <rect x="28"  y="128" width="40" height="46" rx="14" fill="url(#gStep)"/>
+      <rect x="80"  y="100" width="40" height="74" rx="14" fill="url(#gStep)"/>
+      <rect x="132" y="70"  width="40" height="104" rx="14" fill="url(#gStep)"/>
+      <use href="#sprout" transform="translate(48 126) scale(.9)"/>
+      <use href="#sprout" transform="translate(100 98) scale(1.15)"/>
+      <use href="#sprout" transform="translate(152 68) scale(1.4)"/>
+      <path d="M20 186 Q 100 196 180 186" stroke="#f6b3c8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">LOGO PROPOSAL · 3 DRAFTS</div>
+    <h1>진이쌤 수학교습소 심볼 시안</h1>
+    <p class="lead">베이비핑크에서 연녹색으로 번지는 파스텔 그라데이션 위에, 아이를 품는 엄마의 마음과 작은 새싹이 자라는 모습을 담았습니다. 세 시안 모두 같은 팔레트와 글씨체를 쓰고, 상징만 다르게 풀었습니다.</p>
+    <div class="keys"><span>엄마의 마음</span><span>작은 새싹이 자라는 느낌</span><span>수포자 없는 교습소</span><span>파스텔 그라데이션</span></div>
+  </header>
+
+  <section class="sheet" id="a">
+    <div class="hero"><svg viewBox="0 0 200 200" role="img" aria-label="시안 A 심볼"><use href="#s1"/></svg></div>
+    <div class="info">
+      <div class="tag">시안 A</div>
+      <h2>품 · 하트 안의 더하기 새싹</h2>
+      <p>엄마의 두 팔처럼 둥근 하트가 새싹을 감싸 안습니다. 줄기와 양쪽 잎은 수학의 더하기(+) 모양으로 자라, 하루하루 실력이 더해지는 아이를 뜻합니다. 맨 위 분홍 꽃봉오리는 곧 피어날 자신감입니다.</p>
+      <div class="lockup"><svg viewBox="0 0 200 200"><use href="#s1"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>
+      <div class="uses">
+        <div class="use"><div class="profile"><svg viewBox="0 0 200 200"><use href="#s1"/></svg></div>프로필</div>
+        <div class="use"><div class="sign"><svg viewBox="0 0 200 200"><use href="#s1"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>간판</div>
+        <div class="use"><div class="tiny"><svg viewBox="0 0 200 200"><use href="#s1"/></svg><svg viewBox="0 0 200 200"><use href="#s1"/></svg><svg viewBox="0 0 200 200"><use href="#s1"/></svg></div>작게 썼을 때</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="b">
+    <div class="hero"><svg viewBox="0 0 220 200" role="img" aria-label="시안 B 심볼"><use href="#s2"/></svg></div>
+    <div class="info">
+      <div class="tag">시안 B</div>
+      <h2>루트 새싹 · 뿌리부터 탄탄히</h2>
+      <p>수학의 루트(√)는 우리말로 ‘뿌리’입니다. 루트 기호가 지붕처럼 분홍 씨앗(아이)을 덮어 지켜 주고, 그 끝에서 새싹이 돋아납니다. 기초부터 차근차근 다지면 누구도 수학을 포기하지 않는다는 교습소의 약속을 담았습니다.</p>
+      <div class="lockup"><svg viewBox="0 0 220 200"><use href="#s2"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>
+      <div class="uses">
+        <div class="use"><div class="profile"><svg viewBox="0 0 220 200"><use href="#s2"/></svg></div>프로필</div>
+        <div class="use"><div class="sign"><svg viewBox="0 0 220 200"><use href="#s2"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>간판</div>
+        <div class="use"><div class="tiny"><svg viewBox="0 0 220 200"><use href="#s2"/></svg><svg viewBox="0 0 220 200"><use href="#s2"/></svg><svg viewBox="0 0 220 200"><use href="#s2"/></svg></div>작게 썼을 때</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="c">
+    <div class="hero"><svg viewBox="0 0 200 200" role="img" aria-label="시안 C 심볼"><use href="#s3"/></svg></div>
+    <div class="info">
+      <div class="tag">시안 C</div>
+      <h2>함께 자라는 계단</h2>
+      <p>키가 다른 세 개의 계단 위에서 새싹이 각자의 속도로 자랍니다. 첫 계단의 작은 새싹도 빠짐없이 함께 올라가는, 수포자 없는 교습소 분위기를 표현했습니다. 아래의 분홍 곡선은 모두를 받쳐 주는 선생님의 손길입니다.</p>
+      <div class="lockup"><svg viewBox="0 0 200 200"><use href="#s3"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>
+      <div class="uses">
+        <div class="use"><div class="profile"><svg viewBox="0 0 200 200"><use href="#s3"/></svg></div>프로필</div>
+        <div class="use"><div class="sign"><svg viewBox="0 0 200 200"><use href="#s3"/></svg><div class="wm"><b>진이쌤</b><small>수학교습소</small></div></div>간판</div>
+        <div class="use"><div class="tiny"><svg viewBox="0 0 200 200"><use href="#s3"/></svg><svg viewBox="0 0 200 200"><use href="#s3"/></svg><svg viewBox="0 0 200 200"><use href="#s3"/></svg></div>작게 썼을 때</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="palette">
+    <div class="chip"><i style="background:#f6b3c8"></i><span>베이비핑크<em>#F6B3C8</em></span></div>
+    <div class="chip"><i style="background:#fde3ea"></i><span>연핑크<em>#FDE3EA</em></span></div>
+    <div class="chip"><i style="background:#a6d99a"></i><span>연녹색<em>#A6D99A</em></span></div>
+    <div class="chip"><i style="background:#7cc47a"></i><span>새싹 녹색<em>#7CC47A</em></span></div>
+    <div class="chip"><i style="background:#4e4249"></i><span>글자색<em>#4E4249</em></span></div>
+    <div class="chip"><i style="background:linear-gradient(90deg,#f6b3c8,#a6d99a)"></i><span>대표 그라데이션<em>핑크 → 연녹</em></span></div>
+  </div>
+  <footer>글씨체: 주아(진이쌤) · 고운돋움(수학교습소). 무료 상업용 폰트입니다.</footer>
+</div>
