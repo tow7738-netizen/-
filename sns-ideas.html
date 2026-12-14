@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS 아이디어 노트</title>
+<meta name="claude:search" content="SNS 콘텐츠 아이디어를 떠오르는 즉시 한 줄로 적어 두고, 플랫폼별로 분류하고, 아이디어·제작 중·게시 완료 단계로 체크하는 메모 앱입니다. 인스타그램, 유튜브, 쇼츠, 블로그, 스레드 태그와 검색, 즐겨찾기, 메모를 지원합니다. 코럴색 상단 입력창 아래에 카드 목록이 이어지는 할 일 목록 형태의 아이디어 수첩입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#1d1416,#f6eeee);--sub:light-dark(#6d5f62,#b9aaad);--line:light-dark(#eee3e3,#2f2528);--card:light-dark(#fff,#1d171a);--hot:#ff4f3a;--hot2:light-dark(#ffe9e5,#3a1d19);--sun:#ffc531;--ok:light-dark(#0f8a5f,#4fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--hot);color:#fff;padding-block:clamp(20px,4vw,40px) clamp(24px,4vw,44px)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.lede{margin:0 0 18px;opacity:.92}
+#cap{background:#fff;color:#1d1416;border-radius:18px;padding:12px;box-shadow:0 14px 30px -14px #7a1408}
+#txt{width:100%;border:0;resize:none;font-size:18px;line-height:1.45;padding:6px 8px;min-height:56px;background:transparent;color:#1d1416}
+#txt:focus{outline:none}
+#memo{width:100%;border:0;border-top:1px dashed #eadada;font-size:16px;padding:8px;background:transparent;color:#1d1416}
+#memo:focus{outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.capbar{justify-content:space-between;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:0 14px;min-height:40px;font-size:15px;color:var(--sub)}
+#cap .chip{border-color:#eadada;color:#6d5f62}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#cap .chip[aria-pressed=true]{background:#1d1416;border-color:#1d1416;color:#fff}
+#add{background:var(--hot);color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 22px;font-weight:700;font-size:17px}
+#add:disabled{opacity:.45}
+.hint{font-size:13px;color:#8a7a7d;margin:6px 8px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 8px}
+.stat{border:0;background:var(--hot2);border-radius:14px;padding:12px 14px;text-align:left;min-height:44px}
+.stat b{display:block;font-size:clamp(24px,5vw,32px);line-height:1.1;font-weight:800}
+.stat span{font-size:14px;color:var(--sub)}
+.stat[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stat[aria-pressed=true] span{color:inherit;opacity:.8}
+.tools{gap:10px;margin:14px 0}
+#q{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+#sort{min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-size:15px}
+#list{list-style:none;margin:0;padding:0 0 40px;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 12px 10px}
+.it.done .t{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--hot)}
+.ck{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.ck i{width:26px;height:26px;border-radius:8px;border:2.5px solid var(--sub);display:grid;place-items:center}
+.ck.doing i{border-color:var(--sun);background:linear-gradient(90deg,var(--sun) 50%,transparent 50%)}
+.ck.done i{border-color:var(--ok);background:var(--ok)}
+.ck svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
+.ck.done svg{opacity:1}
+.t{font-size:17px;font-weight:600;line-height:1.4;padding-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m{font-size:15px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--sub)}
+.tag{background:var(--hot2);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:13px}
+.st{border-radius:999px;padding:2px 10px;font-size:13px;border:1px solid var(--line)}
+.st.doing{border-color:var(--sun)}
+.st.done{border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;flex-direction:column;gap:2px}
+.ib{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--sub)}
+.ib:hover{background:var(--hot2)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.ib.on{color:var(--sun)}.ib.on svg{fill:var(--sun)}
+.edit textarea,.edit input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;margin-top:6px}
+.edit .row{margin-top:8px}
+.btn{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;padding:0 14px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.empty{text-align:center;color:var(--sub);padding:40px 16px;border:2px dashed var(--line);border-radius:18px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:none;gap:10px;align-items:center;box-shadow:0 10px 30px -10px #0008;max-width:calc(100% - 32px)}
+#toast.show{display:flex}
+#toast button{white-space:nowrap;flex:none;background:var(--hot);color:#fff;border:0;border-radius:10px;min-height:38px;padding:0 14px;font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);padding-bottom:28px}
+#sync::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sub);margin-right:6px;vertical-align:1px}
+#sync.on::before{background:var(--ok)}
+@media(max-width:520px){.it{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;flex-direction:row;justify-content:flex-end;margin-top:-4px}#add{flex:1}}
+@media(prefers-reduced-motion:no-preference){.it{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SNS 아이디어 노트</h1>
+    <p class="lede">떠오른 순간 바로 적고, 만들고, 올렸으면 체크.</p>
+    <form id="cap" autocomplete="off">
+      <textarea id="txt" rows="2" placeholder="예) 막걸리 빚는 30초 타임랩스 릴스" aria-label="아이디어"></textarea>
+      <input id="memo" placeholder="메모·레퍼런스 (선택)" aria-label="메모">
+      <div class="row capbar">
+        <div class="chips" id="capPlat" role="group" aria-label="플랫폼"></div>
+        <button id="add" type="submit" disabled>기록</button>
+      </div>
+      <p class="hint">Enter로 바로 저장 · Shift+Enter 줄바꿈</p>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="row tools">
+    <input id="q" type="search" placeholder="아이디어 검색" aria-label="검색">
+    <select id="sort" aria-label="정렬">
+      <option value="new">최신순</option>
+      <option value="old">오래된순</option>
+      <option value="star">즐겨찾기 먼저</option>
+    </select>
+  </div>
+  <div class="chips" id="fPlat" role="group" aria-label="플랫폼 필터" style="margin-bottom:14px"></div>
+  <ul id="list"></ul>
+  <div class="foot">
+    <span id="sync">이 기기에 저장 중</span>
+    <button class="btn" id="copy" type="button">목록 복사</button>
+  </div>
+</main>
+
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">되돌리기</button></div>
+
+<script>
+{
+const PLATS=['인스타','릴스','유튜브','쇼츠','틱톡','블로그','스레드'];
+const STS={idea:'아이디어',doing:'제작 중',done:'게시 완료'};
+const NEXT={idea:'doing',doing:'done',done:'idea'};
+const LK='sns-ideas-local-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon={
+ star:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+ edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ del:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
+};
+
+let items={};            // id -> idea
+let col=null;            // db collection when synced
+let capPlat=localStorage.getItem('sns-cap-plat')||'인스타';
+let fStatus='all',fPlat='all',editing=null,lastUndo=null,tt;
+
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(items))}catch(e){}}
+items=loadLocal();
+
+async function put(it){
+  items[it.id]=it;render();
+  if(col){try{await col.doc(it.id).set(it)}catch(e){toast('저장 실패: 다시 시도해 주세요')}}
+  else saveLocal();
+}
+async function drop(id){
+  delete items[id];render();
+  if(col){try{await col.doc(id).delete()}catch(e){toast('삭제 실패')}}
+  else saveLocal();
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function fmt(t){
+  const d=new Date(t),n=new Date();
+  const same=d.toDateString()===n.toDateString();
+  const y=new Date(n);y.setDate(n.getDate()-1);
+  const hm=d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'});
+  if(same)return '오늘 '+hm;
+  if(d.toDateString()===y.toDateString())return '어제 '+hm;
+  return d.toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
+}
+
+function chips(el,val,all){
+  el.innerHTML=(all?[['all','전체']]:[]).concat(PLATS.map(p=>[p,p])).map(([v,l])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${v===val}">${esc(l)}</button>`).join('');
+}
+
+function render(){
+  const ed=$('#e-t')?{t:$('#e-t').value,m:$('#e-m').value,f:document.activeElement?.id}:null;
+  const all=Object.values(items);
+  const cnt={idea:0,doing:0,done:0};all.forEach(i=>cnt[i.status]=(cnt[i.status]||0)+1);
+  $('#stats').innerHTML=Object.keys(STS).map(k=>`<button type="button" class="stat" data-s="${k}" aria-pressed="${fStatus===k}"><b>${cnt[k]}</b><span>${STS[k]}</span></button>`).join('');
+  const q=$('#q').value.trim().toLowerCase();
+  let rows=all.filter(i=>(fStatus==='all'||i.status===fStatus)&&(fPlat==='all'||i.plat===fPlat)&&(!q||(i.text+' '+(i.memo||'')).toLowerCase().includes(q)));
+  const s=$('#sort').value;
+  rows.sort((a,b)=>s==='old'?a.created-b.created:s==='star'?(b.star-a.star)||(b.created-a.created):b.created-a.created);
+  if(!rows.length){
+    $('#list').innerHTML=`<li class="empty"><b>${all.length?'조건에 맞는 아이디어가 없어요':'첫 아이디어를 적어 보세요'}</b>${all.length?'필터나 검색어를 바꿔 보세요.':'위 칸에 한 줄만 적어도 충분해요. 체크 상자를 누르면 아이디어 → 제작 중 → 게시 완료로 바뀝니다.'}</li>`;
+    return;
+  }
+  $('#list').innerHTML=rows.map(i=>editing===i.id?`
+  <li class="it edit" data-id="${esc(i.id)}">
+    <span></span>
+    <div>
+      <textarea id="e-t" rows="2" aria-label="아이디어 수정">${esc(i.text)}</textarea>
+      <input id="e-m" value="${esc(i.memo||'')}" placeholder="메모" aria-label="메모 수정">
+      <div class="chips" id="e-p" style="margin-top:8px">${PLATS.map(p=>`<button type="button" class="chip" data-v="${esc(p)}" aria-pressed="${p===i.plat}">${esc(p)}</button>`).join('')}</div>
+      <div class="row"><button class="btn pri" data-a="save" type="button">저장</button><button class="btn" data-a="cancel" type="button">취소</button></div>
+    </div>
+  </li>`:`
+  <li class="it ${i.status==='done'?'done':''}" data-id="${esc(i.id)}">
+    <button class="ck ${i.status}" data-a="ck" type="button" aria-label="상태: ${STS[i.status]} (눌러서 다음 단계)"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>
+    <div>
+      <div class="t">${esc(i.text)}</div>
+      ${i.memo?`<div class="m">${esc(i.memo)}</div>`:''}
+      <div class="meta"><span class="tag">${esc(i.plat)}</span><span class="st ${i.status}">${STS[i.status]}</span><span>${fmt(i.created)}</span></div>
+    </div>
+    <div class="acts">
+      <button class="ib ${i.star?'on':''}" data-a="star" type="button" aria-label="즐겨찾기">${icon.star}</button>
+      <button class="ib" data-a="edit" type="button" aria-label="수정">${icon.edit}</button>
+      <button class="ib" data-a="del" type="button" aria-label="삭제">${icon.del}</button>
+    </div>
+  </li>`).join('');
+  const t=$('#e-t');
+  if(t){if(ed){t.value=ed.t;$('#e-m').value=ed.m;if(ed.f==='e-m')$('#e-m').focus();else if(ed.f==='e-t')t.focus()}else t.focus()}
+}
+
+function toast(msg,undo){
+  $('#tmsg').textContent=msg;$('#undo').style.display=undo?'':'none';lastUndo=undo||null;
+  $('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),5000);
+}
+
+// capture
+chips($('#capPlat'),capPlat,false);
+$('#capPlat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;capPlat=b.dataset.v;try{localStorage.setItem('sns-cap-plat',capPlat)}catch(_){}chips($('#capPlat'),capPlat,false)});
+const txt=$('#txt');
+const draft=localStorage.getItem('sns-draft');if(draft)txt.value=draft;
+$('#add').disabled=!txt.value.trim();
+txt.addEventListener('input',()=>{$('#add').disabled=!txt.value.trim();try{localStorage.setItem('sns-draft',txt.value)}catch(_){}});
+txt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#cap').requestSubmit()}});
+$('#memo').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#cap').requestSubmit()}});
+$('#cap').addEventListener('submit',e=>{
+  e.preventDefault();const t=txt.value.trim();if(!t)return;
+  const now=Date.now();
+  put({id:uid(),text:t,memo:$('#memo').value.trim(),plat:capPlat,status:'idea',star:false,created:now,updated:now});
+  txt.value='';$('#memo').value='';$('#add').disabled=true;try{localStorage.removeItem('sns-draft')}catch(_){}
+  txt.focus();toast('기록했어요');
+});
+
+// filters
+chips($('#fPlat'),fPlat,true);
+$('#fPlat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fPlat=b.dataset.v;chips($('#fPlat'),fPlat,true);render()});
+$('#stats').addEventListener('click',e=>{const b=e.target.closest('.stat');if(!b)return;fStatus=fStatus===b.dataset.s?'all':b.dataset.s;render()});
+$('#q').addEventListener('input',render);
+$('#sort').addEventListener('change',render);
+
+// list actions
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const li=b.closest('.it');if(!li)return;const id=li.dataset.id;const it=items[id];if(!it)return;
+  if(b.closest('#e-p')){$('#e-p').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));return}
+  const a=b.dataset.a;
+  if(a==='ck'){const prev={...it};const n={...it,status:NEXT[it.status],updated:Date.now()};put(n);toast(`'${STS[n.status]}' 상태로 바꿨어요`,()=>put(prev))}
+  else if(a==='star')put({...it,star:!it.star,updated:Date.now()});
+  else if(a==='edit'){editing=id;render()}
+  else if(a==='cancel'){editing=null;render()}
+  else if(a==='save'){
+    const t=$('#e-t').value.trim();if(!t)return;
+    const p=$('#e-p .chip[aria-pressed=true]')?.dataset.v||it.plat;
+    editing=null;put({...it,text:t,memo:$('#e-m').value.trim(),plat:p,updated:Date.now()});
+  }
+  else if(a==='del'){const prev={...it};drop(id);toast('삭제했어요',()=>put(prev))}
+});
+$('#list').addEventListener('keydown',e=>{
+  if(e.target.id==='e-t'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#list [data-a=save]').click()}
+  if(e.key==='Escape'&&editing){editing=null;render()}
+});
+$('#undo').addEventListener('click',()=>{const u=lastUndo;lastUndo=null;$('#toast').classList.remove('show');if(u)u()});
+
+// copy
+$('#copy').addEventListener('click',async()=>{
+  const rows=Object.values(items).sort((a,b)=>b.created-a.created);
+  const out=rows.map(i=>`[${i.status==='done'?'x':' '}] (${i.plat}/${STS[i.status]}) ${i.text}${i.memo?' — '+i.memo:''}`).join('\n');
+  try{await navigator.clipboard.writeText(out||'(비어 있음)');toast('목록을 복사했어요')}catch(e){toast('복사하지 못했어요')}
+});
+
+render();
+
+// sync across devices (private to the viewer)
+(async()=>{
+  if(!window.claude?.use)return;
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const c=db.collection('data/users/'+id+'/lists/ideas');
+    let first=true;
+    c.onSnapshot(snap=>{
+      if(snap.metadata?.fromCache&&first)return;
+      const fresh={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.text)fresh[d.id]={...v,id:d.id}});
+      if(first){
+        first=false;col=c;
+        const pending=loadLocal();       // ideas saved on this device before sync
+        for(const k in pending){if(!fresh[k]){fresh[k]=pending[k];c.doc(k).set(pending[k]).catch(()=>{})}}
+        try{localStorage.removeItem(LK)}catch(_){}
+        $('#sync').textContent='내 계정에 동기화됨 · 나만 볼 수 있어요';$('#sync').classList.add('on');
+      }
+      items=fresh;render();
+    },()=>{});
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
