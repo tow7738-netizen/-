@@ -1,0 +1,3 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,out,fps,N,...T]=process.argv;
+(async()=>{fs.mkdirSync(out,{recursive:true});const ts=T.length?T.map(Number):[...Array(+N).keys()].map(i=>i/fps);const P=Math.min(4,ts.length);const b=await chromium.launch();let n=0;
+await Promise.all([...Array(P)].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/v17.html');await p.waitForFunction('window.ready',null,{timeout:60000});while(n<ts.length){const i=n++;const d=await p.evaluate(t=>{draw(t);return C.toDataURL('image/jpeg',.96)},ts[i]);fs.writeFileSync(`${out}/${String(i).padStart(4,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}}));await b.close()})()
