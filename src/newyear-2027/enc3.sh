@@ -1,0 +1,2 @@
+rm -rf fr3; node cap3.js all
+ffmpeg -v error -y -framerate 30 -i fr3/%04d.jpg -i music3.wav -af loudnorm=I=-14:TP=-1.5 -ar 48000 -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 19 -maxrate 15M -bufsize 25M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -t 11 -movflags +faststart out3/v.mp4
