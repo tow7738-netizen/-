@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href="f/gowun/400.css"><link rel=stylesheet href="f/forum/400.css"><canvas id=c width=1080 height=1920></canvas><script type=module>
+const LG=await(await fetch('a/logo.json')).json(),wm=new Path2D(LG.wm.comps.map(q=>q.d).join(' ')),x=c.getContext('2d');await Promise.all([document.fonts.load('60px "Gowun Batang"','새해 복, 많이 빚으세요 붉은 양의 해 복이 열리는 순간 당신의 시간을 빚다'),document.fonts.load('60px Forum','2027')]);
+const P='#ffffff',K='#ffffff',o={};const mk=(n,f)=>{x.clearRect(0,0,1080,1920);f();o[n]=c.toDataURL()},T=(s,y,z,f,col,ls)=>{x.font=`${z}px ${f}`;x.letterSpacing=ls+'px';x.fillStyle=col;x.textAlign='center';x.fillText(s,540+ls/2,y)};
+mk('w',()=>{T('2027',1610,64,'Forum',P,10);T('붉은 양의 해',1672,33,'"Gowun Batang"',P,7)});
+mk('o',()=>T('복이 열리는 순간',1660,38,'"Gowun Batang"',P,5));
+mk('f',()=>T('새해 복, 많이 빚으세요',392,70,'"Gowun Batang"',K,1));
+mk('l',()=>{x.save();x.translate(540-513*.235,1622);x.scale(.235,.235);x.fillStyle=P;x.fill(wm,'evenodd');x.restore();T('당신의 시간을 빚다',1706,28,'"Gowun Batang"',P,5)});window.ok=o</script>
