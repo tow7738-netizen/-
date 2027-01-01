@@ -1,0 +1,79 @@
+<!doctype html><meta charset=utf8>
+<link rel=stylesheet href="f/gowun/400.css"><link rel=stylesheet href="f/gowun/700.css"><link rel=stylesheet href="f/forum/400.css">
+<style>body{margin:0}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
+<script>
+const W=1080,H=1920,g=document.getElementById('c').getContext('2d'),IM={};let RG,BX,LG,symP,wmP,paper,grain=[],glow,soft;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),lp=(a,b,x)=>a+(b-a)*x,sn=x=>.5-.5*Math.cos(Math.PI*x),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ou=x=>1-Math.pow(1-x,3);
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},mkc=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const load=(n,p)=>new Promise(r=>{const i=new Image;i.onload=()=>{IM[n]=i;r()};i.src=p+n+'.png'});
+window.ready=(async()=>{RG=await(await fetch('b/rig.json')).json();BX=await(await fetch('a/box.json')).json();LG=await(await fetch('a/logo.json')).json();
+ await Promise.all(['front','lid','leg0','leg1','leg2','leg3',...Array.from({length:81},(_,i)=>'w'+i)].map(n=>load(n,'b/')));
+ symP=new Path2D(LG.sym.comps[0].d);wmP=new Path2D(LG.wm.comps.map(q=>q.d).join(' '));
+ const tx='새해 복, 많이 빚으세요 천천히, 깊어지는 한 해 붉은 양의 해 당신의 시간을 빚다';await Promise.all(['400 60px "Gowun Batang"','700 60px "Gowun Batang"'].map(f=>document.fonts.load(f,tx)).concat(document.fonts.load('200px Forum','2027Brew Your Time')));
+ // hanji: fine tooth + long stray fibres
+ paper=mkc(W,H);{const x=paper.getContext('2d'),d=x.createImageData(W,H);for(let i=0;i<W*H;i++){const v=128+(R(i*1.37)+R(i*2.11)-1)*34;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}x.putImageData(d,0,0);
+  for(let i=0;i<620;i++){x.strokeStyle=R(i)<.55?`rgba(255,255,255,${.05+R(i+5)*.13})`:`rgba(60,40,20,${.04+R(i+5)*.10})`;x.lineWidth=.6+R(i+7)*1.3;const a=R(i+1)*W,b=R(i+2)*H,q=R(i+3)*6.28,l=25+R(i+4)*110;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(q)*l*.5+R(i+8)*26-13,b+Math.sin(q)*l*.5+R(i+9)*26-13,a+Math.cos(q)*l,b+Math.sin(q)*l);x.stroke()}}
+ for(let k=0;k<4;k++){const q=mkc(720,1280),x=q.getContext('2d'),d=x.createImageData(720,1280);for(let i=0;i<720*1280;i++){const v=128+(R(i*1.37+k*977)+R(i*2.11+k*31)-1)*95;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}x.putImageData(d,0,0);grain.push(q)}
+ const rad=(c0)=>{const q=mkc(256,256),x=q.getContext('2d'),G=x.createRadialGradient(128,128,0,128,128,128);for(let i=0;i<=10;i++)G.addColorStop(i/10,`rgba(${c0},${Math.pow(1-i/10,2)})`);x.fillStyle=G;x.fillRect(0,0,256,256);return q};glow=rad('255,232,186');soft=rad('58,24,16');
+})();
+const ell=(im,x,y,w,h,a)=>{if(a<=0)return;g.globalAlpha=a;g.drawImage(im,x-w/2,y-h/2,w,h);g.globalAlpha=1};
+const HZ=1318;
+function scenery(t){
+ let G=g.createLinearGradient(0,0,0,HZ);G.addColorStop(0,'#e6dac4');G.addColorStop(.55,'#e3d0b2');G.addColorStop(1,'#d9b98f');g.fillStyle=G;g.fillRect(0,0,W,H);
+ // first sun: slow rise, faded persimmon into ochre
+ const y=lp(1235,928,sn(sg(t,-1.2,9.5))),r=322;ell(glow,560,y,1500,1500,.5);
+ G=g.createLinearGradient(0,y-r,0,y+r);G.addColorStop(0,'#c98a5c');G.addColorStop(.5,'#d3a173');G.addColorStop(1,'#dfc09a');g.fillStyle=G;g.beginPath();g.arc(560,y,r,0,7);g.fill();
+ // ink-wash ridges
+ const ridge=(b,a,s,c0,c1,o,dx)=>{const G=g.createLinearGradient(0,b-a,0,HZ+30);G.addColorStop(0,c0);G.addColorStop(1,c1);g.fillStyle=G;g.globalAlpha=o;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=6){const u=(x+dx)*s;g.lineTo(x,b-a*(.5+.32*Math.sin(u+1)+.18*Math.sin(u*2.3+2)+.05*Math.sin(u*6.1)))}g.lineTo(W,H);g.fill();g.globalAlpha=1};
+ ridge(1235,175,.0062,'#b99c7c','#dcc4a0',.62,t*3+200);ridge(1300,140,.0049,'#a07f63','#d2b38c',.68,t*5+900);
+ // ground: old madder
+ G=g.createLinearGradient(0,HZ-10,0,H);G.addColorStop(0,'#9a5040');G.addColorStop(.3,'#8a4236');G.addColorStop(1,'#6d3029');g.fillStyle=G;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=12)g.lineTo(x,HZ+10-16*Math.sin(x/W*Math.PI));g.lineTo(W,H);g.fill();
+ ell(glow,560,HZ+30,1300,190,.20);
+}
+// ---- box, in photo coordinates
+function box(t){const o=io(sg(t,5.6,8.2))*(1+.025*Math.sin(t*1.1)*sg(t,8.2,9)),BL=[132,969],BR=[592,979],FL=[57,1030],FR=[579,1042],up=o*72;
+ ell(soft,325,1384,800,110,.8);ell(soft,320,1380,640,40,.9);ell(soft,90,1378,200,30,.6);ell(soft,540,1384,200,30,.5);
+ const fl=[FL[0]-4*o,FL[1]-up],fr=[FR[0]+5*o,FR[1]-up];
+ if(o>.002){ // inside of the box, lit
+  let G=g.createLinearGradient(0,960,0,1042);G.addColorStop(0,'#a9743f');G.addColorStop(1,'#f3d6a0');g.fillStyle=G;g.beginPath();[BL,BR,FR,FL].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill();}
+ const under=up>62;
+ if(!under){g.save();const k=1-up/62;g.transform(1,.0217*(1-k),0,k,0,969*(1-k)-132*.0217*(1-k));g.drawImage(IM.lid,BX.lid[0],BX.lid[1]);g.restore()}
+ else{const G=g.createLinearGradient(0,fl[1],0,980);G.addColorStop(0,'#e5cfae');G.addColorStop(1,'#c79c68');g.fillStyle=G;g.beginPath();[BL,BR,fr,fl].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}
+ if(o>.002){ // tuck flap hanging from the lid's front edge
+  const d=34*Math.min(1,o*2.2);let G=g.createLinearGradient(0,fl[1],0,fl[1]+d);G.addColorStop(0,'#efe2cc');G.addColorStop(1,'#d8bd94');g.fillStyle=G;g.beginPath();g.moveTo(...fl);g.lineTo(...fr);g.lineTo(fr[0]-16,fr[1]+d);g.lineTo(fl[0]+18,fl[1]+d);g.fill();
+  g.strokeStyle='rgba(255,248,232,.9)';g.lineWidth=2;g.beginPath();g.moveTo(...fl);g.lineTo(...fr);g.stroke()}
+ // front panel
+ g.save();if(o>.002){g.beginPath();g.moveTo(40,1029);g.lineTo(579,1041);g.lineTo(579,1400);g.lineTo(40,1400);g.clip()}g.drawImage(IM.front,BX.front[0],BX.front[1]);g.restore();
+ if(o>.002){g.save();g.beginPath();g.moveTo(578,1041);g.lineTo(592,980);g.lineTo(594,1364);g.lineTo(578,1378);g.clip();g.drawImage(IM.front,BX.front[0],BX.front[1]);g.restore();
+  g.save();g.globalCompositeOperation='screen';const a=o*(.92+.08*Math.sin(t*1.7));ell(glow,318,1012,760,150,.85*a);ell(glow,318,900,820,620,.50*a);ell(glow,318,1036,620,46,.8*a);g.restore()}
+}
+// ---- sheep: one calm walk, one bow
+const SK=.62,STOP=5.0,walk=t=>{const u=cl(t/STOP);return u<.72?u/.72*.84:.84+.16*(1-Math.pow(1-(u-.72)/.28,2.0))};
+function sheep(t,x,y){const D=250,d=walk(t)*D,cyc=d/62,mv=1-sg(t,STOP-.5,STOP),bow=sn(sg(t,9.5,11.0))*(1-sn(sg(t,12.2,13.9)));
+ const br=Math.sin(t*1.5)*.004,bob=Math.sin(cyc*4*Math.PI)*1.8*mv,px=x-D+d;
+ ell(soft,px,y+2,330,54,.72);ell(soft,px+20,y+6,430,60,.35);
+ g.save();g.translate(px,y);g.scale(SK,SK);g.translate(-340,-680);
+ [0,2,1,3].forEach(i=>{const ph=(cyc+[0,.5,.25,.75][i])%1,st=ph<.64,sw=st?lp(1,-1,ph/.64):-Math.cos((ph-.64)/.36*Math.PI),lift=st?0:Math.sin((ph-.64)/.36*Math.PI)*13*mv,[lx,ly]=RG['leg'+i],im=IM['leg'+i],cx=lx+im.width/2,top=ly+25;
+  g.save();g.translate(cx,top);g.rotate(-sw*.20*mv);g.translate(-cx,-top-lift);if(i==0||i==2)g.filter='brightness(.86)';g.drawImage(im,lx,ly);g.restore()});
+ // body leans with the bow, pivoting over the hind legs
+ g.translate(250,600);g.rotate(bow*.115+Math.sin(cyc*2*Math.PI)*.006*mv);g.scale(1-br,1+br);g.translate(-250,-600+bob);
+ const nod=-.6+1.0*Math.sin(cyc*4*Math.PI+.8)*mv+.7*Math.sin(t*.9)*(1-mv)*(1-bow)+13.5*bow,k=cl(Math.round((nod+2)*5),0,80);g.drawImage(IM['w'+k],0,0);g.restore()}
+function motes(t){for(let i=0;i<34;i++){const t0=6.2+R(i+20)*8.5,L=4.2+R(i+11)*2.5,k=(t-t0)/L;if(k<=0||k>=1)continue;const x=690+(R(i+31)-.5)*430+Math.sin(t*.8+i)*16+(R(i+4)-.5)*120*k,y=lp(955,620,ou(k)*.4+k*.6),r=1.6+R(i+61)*3.6,a=Math.sin(k*Math.PI);
+  g.globalAlpha=a*.35;g.drawImage(glow,x-r*5,y-r*5,r*10,r*10);g.globalAlpha=a*.9;g.fillStyle='#fff3da';g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1}
+function txt(s,y,font,col,ls,a,dy=0){if(a<=0)return;g.save();g.globalAlpha=a;g.font=font;g.fillStyle=col;g.letterSpacing=ls+'px';g.textAlign='center';g.fillText(s,540+ls/2,y+dy);g.restore()}
+function line(s,y,size,w,col,ls,t,t0,tout=99){g.save();g.font=`${w} ${size}px "Gowun Batang"`;g.fillStyle=col;const ws=[...s].map(q=>g.measureText(q).width+ls);let x=540-(ws.reduce((a,b)=>a+b,0)-ls)/2;[...s].forEach((q,i)=>{const k=sn(sg(t,t0+i*.09,t0+i*.09+1.3));g.globalAlpha=k*(1-sn(sg(t,tout,tout+.8)));g.fillText(q,x,y+(1-k)*14);x+=ws[i]});g.restore()}
+const INK='#6b2f26';
+function draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+ const z=1+.045*sn(sg(t,0,17));g.save();g.translate(540,1150);g.scale(z,z);g.translate(-540,-1150);scenery(t);
+ g.save();g.translate(425,1372);g.scale(1.03,1.03);g.translate(-57,-1378);box(t);g.restore();
+ sheep(t,262,1420);motes(t);g.restore();
+ const o1=1-sn(sg(t,4.9,5.8));txt('2027',430,'210px Forum',INK,10,o1);txt('붉은 양의 해',520,'400 38px "Gowun Batang"',INK,12,o1*sn(sg(t,.3,1.6)));
+ line('천천히, 깊어지는 한 해',420,66,400,INK,1,t,6.2,8.8);
+ line('새해 복,',345,128,700,INK,-3,t,9.9);line('많이 빚으세요',498,128,700,INK,-3,t,10.7);
+ const k=sn(sg(t,12.3,13.6));if(k>0){g.save();g.globalAlpha=k;g.fillStyle='#ecdcc0';g.save();g.translate(540-.105*251.7,1530);g.scale(.105,.105);g.fill(symP,'evenodd');g.restore();g.save();g.translate(540-.31*513,1612);g.scale(.31,.31);g.fill(wmP,'evenodd');g.restore();g.restore();txt('당신의 시간을 빚다',1716,'400 30px "Gowun Batang"','#dcc3a0',5,sn(sg(t,12.9,14.2)))}
+ // print finish: paper tooth, film grain, gentle falloff
+ g.globalCompositeOperation='soft-light';g.globalAlpha=.75;g.drawImage(paper,0,0);g.globalAlpha=.34;const f=Math.floor(t*12);g.save();if(f&1){g.translate(W,0);g.scale(-1,1)}g.drawImage(grain[f%4],0,0,W,H);g.restore();
+ g.globalCompositeOperation='multiply';g.globalAlpha=1;const V=g.createRadialGradient(540,900,620,540,960,1250);V.addColorStop(0,'rgba(120,80,50,0)');V.addColorStop(1,'rgba(120,80,50,.34)');g.fillStyle=V;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='source-over';g.globalAlpha=.05;g.fillStyle='#f0dcb8';g.fillRect(0,0,W,H);g.globalAlpha=1}
+window.frame=(t,q)=>{draw(t);return g.canvas.toDataURL('image/jpeg',q||.95)};
+</script>
