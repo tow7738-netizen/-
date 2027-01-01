@@ -1,0 +1,1 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('http://localhost:8123/comp.html');for(const k of process.argv.slice(2))fs.writeFileSync('bl/still_'+k+'.png',Buffer.from((await p.evaluate(k=>go(k),k)).split(',')[1],'base64'));await b.close()})()

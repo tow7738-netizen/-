@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href="f/gothic/400.css"><link rel=stylesheet href="f/gothic/700.css"><body style="margin:0"><canvas id=c></canvas><script>
+window.go=async k=>{const L=await(await fetch('a/logo.json')).json();const t='쌀누룩술단지레시피카드월간빚기키트당신의손끝에서한잔이야가피어납니다오늘도을습아주천히공들여요주의사항본는완성류닌재료입냉장동제품은봉된보백확인하고수령즉관해세만드방법와영상참BREWING QR';
+await Promise.all(['400 40px "Gothic A1"','700 40px "Gothic A1"'].map(f=>document.fonts.load(f,t)));
+const wm=new Path2D(L.wm.comps.map(q=>q.d).join(' ')),c=document.getElementById('c'),x=c.getContext('2d'),T=(s,X,Y,z,w,al,ls)=>{x.font=`${w} ${z}px "Gothic A1"`;x.textAlign=al||'left';x.letterSpacing=(ls||0)+'px';x.fillText(s,X,Y)};
+const P='#f1ece2',G='#b59a72';
+if(k=='front'){c.width=3200;c.height=2192;x.fillStyle=P;x.fillRect(0,0,3200,2192);x.fillStyle=G;T('BREWING KIT',196,236,64,700,'left',4);['Time unfolds in every sip.','Crafted with patience,','made for moments worth keeping.'].forEach((s,i)=>T(s,196,312+i*58,39,400,'left',1));T('쌀 · 누룩 · 술단지 · 레시피카드  |  월간 술빚기 키트',3000,236,38,400,'right',0);x.translate(184,1676);x.scale(1.69,1.69);x.fill(wm,'evenodd')}
+else{c.width=2800;c.height=2080;x.fillStyle=P;x.fillRect(0,0,2800,2080);x.fillStyle='#a8997f';T('당신의 손끝에서 한 잔의 이야기가 피어납니다.',1400,1052,44,400,'center');T('오늘도 술을 빚습니다. 아주 천천히, 공들여서요.',1400,1112,44,400,'center');
+x.beginPath();x.roundRect(1316,1560,168,58,12);x.fill();x.fillStyle=P;T('주의사항',1400,1602,36,700,'center');x.fillStyle='#a8997f';['본 키트는 완성 주류가 아닌 재료 키트입니다.','냉장/냉동 제품은 동봉된 보냉백을 확인하시고 수령 즉시 냉장/냉동 보관 해주세요.','만드는 방법은 레시피 카드와 영상 QR을 참고해주세요.'].forEach((s,i)=>T(s,1400,1690+i*66,37,400,'center'));
+x.translate(1400-.66*513,850);x.scale(.66,.66);x.fill(wm,'evenodd')}
+return c.toDataURL('image/png')}</script>
