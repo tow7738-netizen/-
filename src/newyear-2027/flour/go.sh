@@ -1,0 +1,2 @@
+ffmpeg -v error -y -framerate 30 -i fr/%04d.jpg -i ../work/music10.wav -i sift.wav -filter_complex "[1:a]aresample=48000,volume=.9[m];[2:a]volume=.7[s];[m][s]amix=2:duration=longest:normalize=0,atrim=0:8.8,afade=t=out:st=7.9:d=0.9,loudnorm=I=-15:TP=-1.5[a]" -map 0:v -map "[a]" -ar 48000 -vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 17 -maxrate 22M -bufsize 30M -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart -t 8.8 flour.mp4
+echo DONE $SECONDS
