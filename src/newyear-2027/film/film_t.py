@@ -1,5 +1,5 @@
 # still-life set: limewashed wall, washed linen, one window. usage: film.py SHOT PCT SPP OUTPREFIX [frames...]
-import sys
+import sys,os
 DIR='/tmp/claude-0/s/443593285530/scratchpad/bl/'
 src=open(DIR+'set.py').read().split("exec(open(DIR+'shots.py')")[0].replace("front=white('front.png'),insert=white('insert.png')","front=white('front9.png'),insert=white('insert9.png')")
 exec(src)
@@ -120,6 +120,79 @@ if SHOT=='M':   # wool, close
     sc();box(0,0,0,0,(0,0,0),BY);ram(SPOS,SYAW,1.12);camera((SPOS[0]+.42,SPOS[1]-.1,1.06),-8,6,8.8,105,2.8,(SPOS[0]+.6,SPOS[1]-.34,1.3))
 if SHOT[0]=='T':
     k={'1':(.42,.72,10.6),'2':(.16,1.10,11.6)}[SHOT[1]];sc();box(0,0,0,0,(0,0,0),BY);ram(SPOS,SYAW,1.12);camera((SPOS[0]+k[0],SPOS[1]-.1,k[1]),-8,6,k[2],105,2.8,(SPOS[0]+.6,SPOS[1]-.34,1.3))
+if SHOT=='U1':   # side by side, near
+    sc();box(0,0,0,0,(0,0,0),BY);ram((-2.42,-.45,-.002),SYAW,1.12);camera((-.80,0,1.60),0,7,23,85,5.6,(-1.3,-.5,1.0))
+if SHOT=='U2':   # the sheep stands before the box, the jar on the other side
+    sc();box(0,0,0,0,(0,.35,0),BY);ram((1.42,-1.70,-.002),198*q,1.0);jar((-2.12,-.45,-.002),.10,1.06);camera((-.10,0,1.50),0,8,22,85,5.6,(.6,-1.6,1.0))
+if SHOT=='U3':   # open box, the jar inside, the sheep looking on
+    sc();box(.93,1,.9,.96,(0,0,0),BY)
+    for o in [o for o in bpy.data.objects if o.name.startswith('ins')]:bpy.data.objects.remove(o)
+    jar((0,.02,.95),BY+.3,1.06);ram((-2.42,-.45,-.002),SYAW,1.12);camera((-.80,.1,1.95),0,24,24,85,8,(-.6,-.3,1.3))
+KS=float(os.environ.get('KS','1.5')) if 'os' in globals() else 1.5
+def big(k):return ((-1.42-.895*k)-.20,-.45,-.002)
+if SHOT[0]=='B':   # the kit wrapped in a madder-red cloth; the knot falls like two ears
+    sc();YW=12*q;A_,B_,H_=1.24,.94,1.66
+    mt=N('bojagi');c,_=mt.img('linen_c.png',1.7,coord='UV');h,_=mt.img('linen_h.png',1.7,coord='UV');mt.l(mt.ramp(c,hexc('#55120f'),hexc('#86271e'),.1,.95),mt.b.inputs['Base Color']);mt.set(Roughness=.82,Sheen_Weight=.35,Sheen_Roughness=.4,Specular_IOR_Level=.2);mt.b.inputs['Sheen Tint'].default_value=hexc('#e08a72');mt.bump(h,.45,.004)
+    J=empty(None,(0,0,0),(0,0,YW))
+    def grid(name,P,cyc=True,uv=(6,3),thick=.008,sub=1):
+        n,k=P.shape[:2];bm=bmesh.new();V=[[bm.verts.new(tuple(P[i,j])) for j in range(k)] for i in range(n)];L=bm.loops.layers.uv.new()
+        for i in range(n if cyc else n-1):
+            for j in range(k-1):
+                try:f=bm.faces.new((V[i][j],V[(i+1)%n][j],V[(i+1)%n][j+1],V[i][j+1]))
+                except ValueError:continue
+                f.smooth=True
+                for l,(x,y) in zip(f.loops,[(i,j),(i+1,j),(i+1,j+1),(i,j+1)]):l[L].uv=(x/n*uv[0],y/k*uv[1])
+        bmesh.ops.recalc_face_normals(bm,faces=bm.faces);me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();o=add(name,me,J,mt.m)
+        if thick:m=o.modifiers.new('s','SOLIDIFY');m.thickness=thick;m.offset=0
+        if sub:o.modifiers.new('u','SUBSURF').render_levels=sub
+        return o
+    n,k=900,260;th=np.linspace(0,2*np.pi,n,endpoint=False);R0=np.random.default_rng(11)
+    def rect(t,a,b,e):return (np.abs(np.cos(t)/a)**e+np.abs(np.sin(t)/b)**e)**(-1/e)
+    def sm(x):x=np.clip(x,0,1);return x*x*(3-2*x)
+    # pleats: sharp ridges, bunched toward the four corners of the cloth, running out from the knot
+    pl=np.zeros(n);pw=np.zeros(n)
+    for i in range(30):
+        c0=(R0.integers(0,4)*np.pi/2+np.pi/4+R0.normal(0,.36)) if i<22 else R0.uniform(0,6.28);w0=R0.uniform(.035,.10);d=np.abs((th-c0+np.pi)%(2*np.pi)-np.pi);am=R0.uniform(.4,1);pl+=am*np.exp(-(d/w0)**1.5);pw+=am*np.exp(-(d/(w0*1.6))**1.5)*R0.uniform(.1,1)
+    pl-=pl.mean();P=np.zeros((n,k,3));xy=np.stack([np.cos(th),np.sin(th)],1);rr=rect(th,A_,B_,16);hN=H_+.16
+    for j,s_ in enumerate(np.linspace(0,1,k)):
+        if s_<.45:u=s_/.45;r=rr*(1+.012*math.sin(u*3.14));z=np.full(n,u*(H_-.05));f=.002+.026*u**7
+        else:
+            u=(s_-.45)/.55;e=sm(u);r=rr*(1-u)**1.0+.125*u;r=np.where(u<.06,rr*(1-.02*(u/.06)**2)-(u*.3),r);z=np.full(n,H_-.05+.05*min(1,u/.07)**.5+.005*math.sin(u*9)+(hN-H_)*max(0,(u-.55)/.45)**2.2);f=.036*(1-u*.35)
+        slack=.035*vnoise(np.cos(th)*1.5+s_*2.2,np.sin(th)*1.5+3,1.3,4)+.018*vnoise(np.cos(th)*4+s_*5,np.sin(th)*4,1.6,6);slack=slack-.02
+        if s_<.45:r=r+f*pl+slack*(.3+s_*1.4);z=z+.0
+        else:z=z+f*pl*(1-.2*u)+slack*.6*(1-u);r=r+.012*pl*(u>.85)
+        if s_<.47:   # two corners of the cloth cross over the front: a soft edge running from each foot to the knot
+            X=xy[:,0]*r;h_=min(1,s_/.45);lim=A_*1.02*(1-h_)**.86+.03;wv=.022*np.sin(h_*9+1);fr_=np.abs(xy[:,1])*r>B_*.93
+            g1=1/(1+np.exp(-(X-lim+wv)/.007));g2=1/(1+np.exp(-(-X-lim*.97+wv)/.007));st=(g1*.030+g2*.022)*np.minimum(1,h_*9+.15);ed=.016*np.exp(-((X-lim+wv-.03)/.035)**2)+.013*np.exp(-((-X-lim*.97+wv-.03)/.035)**2);fd=.010*np.cos((np.abs(X)-lim)*34)*np.exp(-np.maximum(np.abs(X)-lim,0)/.16)*(np.abs(X)>lim)*(.3+h_)
+            r=r+(st+ed+fd)*np.exp(-np.maximum(0,B_*.97-np.abs(xy[:,1])*r)/.03)
+        P[:,j]=np.c_[xy*np.maximum(r,.05)[:,None],np.maximum(z,-.004)]
+    from scipy.ndimage import gaussian_filter as GF
+    P=np.stack([GF(P[...,i],(1.2,1.6),mode=('wrap','nearest')) for i in range(3)],-1);grid('wrap',P,uv=(7,3.2),thick=0)
+    # the knot
+    def roll(C,rad,seed,fl=.8,np_=9):
+        C=np.asarray(C,float);u=np.linspace(0,1,120);t=np.linspace(0,1,len(C));from_=lambda k:np.interp(u,t,C[:,k]);c=np.stack([GF(from_(k),7,mode='nearest') for k in range(3)],1);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);b=np.cross(d,[0,0,1.]);b/=np.linalg.norm(b,axis=1,keepdims=True);g=np.cross(b,d);ph=np.linspace(0,6.283,96,endpoint=False);r2=np.random.default_rng(seed);rd=1+sum(r2.uniform(.03,.07)*np.cos(m*ph[:,None]+r2.uniform(0,6)+u[None]*r2.uniform(-3,3)) for m in(3,5,7,9,13));R_=rad*rd*(.55+.45*np.sin(np.pi*np.clip(u*.94+.03,0,1))**.5)[None]
+        Q=c[None]+(np.cos(ph)[:,None]*R_)[...,None]*b[None]+(np.sin(ph)[:,None]*R_*fl)[...,None]*g[None];grid('knot',Q,uv=(.8,1.2),thick=0)
+    roll([(-.17,.10,hN-.06),(-.20,-.08,hN+.03),(-.07,-.21,hN+.09),(.09,-.19,hN+.12),(.20,-.03,hN+.10),(.15,.12,hN+.0)],.105,1);roll([(.16,-.14,hN-.07),(.06,-.20,hN+.02),(-.05,-.10,hN+.19),(-.06,.08,hN+.17),(-.02,.16,hN+.02)],.105,2)
+    # the two free ends
+    def ear(C,wd,seed,side):
+        C=np.asarray(C,float);nu,nv=170,120;u=np.linspace(0,1,nu);t=np.linspace(0,1,len(C));c=np.stack([GF(np.interp(u,t,C[:,k]),15,mode='nearest') for k in range(3)],1);d=np.gradient(c,axis=0);d/=np.linalg.norm(d,axis=1,keepdims=True);b=np.cross(d,[0,1.,.25]);b/=np.linalg.norm(b,axis=1,keepdims=True);g=np.cross(b,d);v=np.linspace(-1,1,nv);r2=np.random.default_rng(seed)
+        W=wd*(.20+.80*np.sin(np.pi*np.clip(u,0,1)**1.05)**.8)*np.clip((1-u)/.30,0,1)**.75+.004;fo=sum(r2.uniform(.5,1)*np.cos(v*m+r2.uniform(0,6)) for m in(5,9,14,19))/3
+        off=(.075*(1-u)[:,None]**1.3+.018)*fo[None]+(.16*(v**2)[None]*np.sin(np.pi*u)[:,None]*wd/.4)+.03*np.sin(u*7+seed)[:,None]*v[None]
+        Q=c[:,None]+(W[:,None]*v[None])[...,None]*b[:,None]+off[...,None]*g[:,None];grid('ear',Q,cyc=False,uv=(1.6,1.1),thick=.010)
+    ear([(-.06,-.08,hN+.09),(-.36,-.20,hN+.20),(-.76,-.48,hN+.16),(-1.10,-.80,hN-.06),(-1.32,-1.02,hN-.42)],.30,3,-1);ear([(.06,-.08,hN+.09),(.36,-.20,hN+.22),(.76,-.50,hN+.13),(1.06,-.84,hN-.12),(1.22,-1.04,hN-.52)],.30,5,1)
+    tg=N('tag');k_,_=tg.img('kraft.png',.55,coord='Object');sy,_=tg.img('tag9.png',1);mxx=tg.n('ShaderNodeMix');mxx.data_type='RGBA';tg.l(sy,mxx.inputs[0]);tg.l(tg.ramp(k_,hexc('#8a6a48'),hexc('#b8946a'),.3,.7),mxx.inputs[6]);mxx.inputs[7].default_value=hexc('#efe8da');tg.l(mxx.outputs[2],tg.b.inputs['Base Color']);tg.set(Roughness=.85,Specular_IOR_Level=.2);M['tag']=tg.m
+    w2,h2=.125,.36;po=rpoly([(-w2,-h2),(w2,-h2),(w2,-.05),(w2-.045,0),(-w2+.045,0),(-w2,-.05)],[.008]*6,3);e=empty(J,(.06,-1.035,H_-.20),(math.pi/2-.06,.05,.02));sheet('tg',po,e,'tag',(-w2,-h2,2*w2,h2),th=.006,back='kraft')
+    jt=felt('#b3925f','jute',.15)
+    for dx in(-.006,.006):tube('ply',[(.06+dx,-1.045,H_-.235),(.06+dx,-1.05,H_-.17),(.05+dx,-1.03,H_-.02),(.04+dx,-.90,H_+.075),(.03+dx,-.5,H_+.12),(.02+dx,-.2,hN+.02)],.0045,J,jt)
+    camera((.0,0,1.62),0,10,19.5,85,6.3,(0,-.9,1.3))
+if SHOT=='V1':
+    sc();box(0,0,0,0,(0,0,0),BY);ram(big(KS),SYAW,KS);camera((-1.42*.5-.895*KS+.72,0,1.75),0,7,20.6+4.2*KS-1.2,85,5.6,(-1.3,-.5,1.0))
+if SHOT=='V2':
+    sc();box(0,0,0,0,(0,.35,0),BY);ram((1.95,-1.75,-.002),198*q,1.45);jar((-2.12,-.45,-.002),.10,1.06);camera((.22,0,1.60),0,8,26,85,5.6,(1.2,-1.6,1.0))
+if SHOT=='V3':
+    sc();box(.93,1,.9,.96,(0,0,0),BY)
+    for o in [o for o in bpy.data.objects if o.name.startswith('ins')]:bpy.data.objects.remove(o)
+    jar((0,.02,.95),BY+.3,1.06);ram(big(KS),SYAW,KS);camera((-.71-.895*KS+.72,.1,2.0),0,24,20.6+4.2*KS-1.0,85,8,(-.6,-.3,1.3))
 if SHOT=='O':   # the lid
     sc();parts=[]
     def anim(f):
